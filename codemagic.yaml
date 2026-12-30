@@ -1,0 +1,21 @@
+workflows:
+  ios-workflow:
+    name: iOS Build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.47.4
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Paketleri indir
+        script: flutter pub get
+      - name: Imzasiz derle
+        script: flutter build ios --release --no-codesign
+      - name: IPA paketle
+        script: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa && zip -qry openTO66-imzasiz.ipa Payload
+    artifacts:
+      - build/ipa/openTO66-imzasiz.ipa

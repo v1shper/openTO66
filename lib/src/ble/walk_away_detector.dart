@@ -21,10 +21,10 @@ abstract final class WalkAwayLimits {
   /// Bağlantı koptuğunda "zaten zayıflıyordu" saymak için gereken düşüş (dB).
   static const int weakeningDrop = 8;
 
-  static const int window = 5;
+  static const int window = 3;
   static const int minSamples = 3;
   static const int nearSamples = 3;
-  static const int farSamples = 3;
+  static const int farSamples = 2;
   static const int steepSamples = 2;
 
   /// Komuttan sonra aracın kilitli görünmesi için beklenen süre.

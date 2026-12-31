@@ -623,7 +623,10 @@ class WalkAwayRuntime {
   /// Kilitli araca boşuna bağlı kalınmaz: evde duran telefon aracı uyanık
   /// tutmasın.
   void _releaseIdle() {
+    // iOS askıdaki uygulamanın zamanlayıcılarını durdurur: bağlantı
+    // bırakılırsa yeniden bekleme başlamayabilir. iPhone'da bırakılmaz.
     final idle =
+        defaultTargetPlatform != TargetPlatform.iOS &&
         _unlockOn &&
         _linkUp &&
         _lock == 1 &&
